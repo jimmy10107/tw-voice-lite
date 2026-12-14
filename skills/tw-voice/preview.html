@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>台灣華語試聽室 · TW Voice Lite</title>
+<title>台灣華語試聽室 · TW Voice</title>
 <style>
 :root{--ink:#1c3430;--muted:#526861;--accent:#006951;--line:#dfe6e0;--paper:#f5f6ef;--warm:#b74826;--mint:#e8f5ef}
 *{box-sizing:border-box}
@@ -76,19 +76,19 @@ main,header{padding:0 12px}.controls{flex-wrap:wrap}.controls button{flex:auto;p
 </head>
 <body>
 <header>
-  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#006951" stroke="none"/><path d="M6 16v4m6-9v14m6-19v24m6-15v8m6-7v4" stroke="#fffce4" stroke-width="2.7"/><path d="m24 9 5-3" stroke="#ffb375" stroke-width="3"/></svg>TW Voice Lite</div>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#006951" stroke="none"/><path d="M6 16v4m6-9v14m6-19v24m6-15v8m6-7v4" stroke="#fffce4" stroke-width="2.7"/><path d="m24 9 5-3" stroke="#ffb375" stroke-width="3"/></svg>TW Voice</div>
   <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>只用裝置語音</div>
 </header>
 <main>
 <h1>台灣華語試聽室</h1>
-<p class="lead">貼上旁白，調整聲音，再挑一句聽聽看。</p>
+<p class="lead">貼上繁中旁白，選一句試聽。裝置聲線僅供比較節奏，無法指定城市口音。</p>
 <noscript>請啟用 JavaScript 才能使用裝置語音。</noscript>
 <div class="grid">
 <section aria-labelledby="draftTitle">
   <div class="row"><h2 id="draftTitle"><label for="draft" style="font-size:inherit;font-weight:inherit">朗讀稿</label></h2><small id="count"></small></div>
-  <textarea id="draft" spellcheck="false" autocomplete="off" autocorrect="off" rows="5" placeholder="在這裡貼上要試聽的文字…">今天下午，我們在車站門口見。
-經過銀行，記得先去領錢。
-晚上一起到河邊，聽場音樂會吧！</textarea>
+  <textarea id="draft" spellcheck="false" autocomplete="off" autocorrect="off" rows="5" placeholder="在這裡貼上要試聽的文字…">你到台中了嗎？
+我在車站前面等你。
+我們先去吃個早餐，再搭高鐵回台北。</textarea>
   <div class="controls">
     <button class="primary" id="play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>全部播放</button>
     <button id="stop" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>停止</button>
@@ -147,7 +147,7 @@ function options() {
   return {voice:picked ? {name:picked.name, lang:picked.lang} : null,
     rate:+$('rate').value, pitch:+$('pitch').value, volume:$('volume').value/100, gapMs:+$('gap').value};
 }
-const format='tw-voice-lite.web-speech.v1';
+const format='tw-voice.web-speech.v2';
 function display() {
   $('notice').hidden=true;
   for (const c of controls) {
@@ -276,7 +276,7 @@ $('json').onchange=async()=>{
   try {
     if (file.size>16384) throw Error();
     const cfg=JSON.parse(await file.text());
-    if (cfg.format!==format || (cfg.voice!==null && (typeof cfg.voice.name!=='string' || typeof cfg.voice.lang!=='string'))) throw Error();
+    if (![format,'tw-voice-lite.web-speech.v1'].includes(cfg.format) || (cfg.voice!==null && (typeof cfg.voice.name!=='string' || typeof cfg.voice.lang!=='string'))) throw Error();
     const values=[cfg.rate,cfg.pitch,cfg.volume*100,cfg.gapMs];
     if (typeof cfg.volume!=='number' || !controls.every((c,i)=>{
       const x=values[i], step=x/c.step;

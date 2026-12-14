@@ -1,0 +1,6 @@
+interface:
+  display_name: "TW Voice 台灣華語配音"
+  short_description: "以台中和台北日常對話為方向，校正繁中讀音、合成旁白與字幕並逐句回查"
+  default_prompt: "用 $tw-voice 做繁體中文配音，口音自然融合台中與台北，保留原稿，核對讀音後交付音檔和繁中字幕。"
+policy:
+  allow_implicit_invocation: true

@@ -13,3 +13,13 @@ breeze2-assets/
 dist/
 private/
 tw-voice-settings.json
+# Local voice sessions and project-specific material
+take*/
+*.srt
+plan.json
+draft.json
+check.json
+names.json
+overrides.json
+rhythm.json
+script.txt

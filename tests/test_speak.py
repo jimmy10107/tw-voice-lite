@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "skills/tw-voice-lite/scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills/tw-voice/scripts"
 sys.path.insert(0, str(SCRIPTS))
 from readings import annotate, HINTS
 from speak import phonemes, split

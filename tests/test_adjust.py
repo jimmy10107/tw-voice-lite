@@ -12,7 +12,7 @@ import unittest
 import wave
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/tw-voice-lite/scripts/adjust.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/tw-voice/scripts/adjust.py"
 SPEC = importlib.util.spec_from_file_location("adjust", SCRIPT)
 adjust = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(adjust)
