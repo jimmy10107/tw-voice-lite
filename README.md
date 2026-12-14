@@ -4,7 +4,9 @@
 
 A small local-first Agent Skill for Taiwan Mandarin. Preview text with a device voice, adjust existing audio with FFmpeg, or optionally synthesize a WAV on CPU. No API keys.
 
-[教學文章](docs/guide.md) · [互動教學頁](docs/index.html) · [試聽頁](skills/tw-voice-lite/preview.html) · [Skill 使用指引](skills/tw-voice-lite/SKILL.md) · [MIT 授權](LICENSE)
+[**線上互動教學**](https://jimmy10107.github.io/tw-voice-lite/) · [**開啟試聽頁**](https://jimmy10107.github.io/tw-voice-lite/preview.html) · [**下載 Skill（ZIP）**](https://jimmy10107.github.io/tw-voice-lite/v1.0.1/tw-voice-lite-v1.0.1-skill.zip) · [版本與下載檔](https://github.com/jimmy10107/tw-voice-lite/releases/latest)
+
+想知道「接著」怎麼會念成「接住」？[教學文章](docs/guide.md)用同一段旁白示範如何核對破音字、比較停頓，並附上 Codex 與 Claude 提示詞、語料來源和授權說明。也可以直接看 [Skill 使用指引](skills/tw-voice-lite/SKILL.md)和 [MIT 授權](LICENSE)。
 
 | 你手上的素材 | 怎麼做 | 需要什麼 |
 |---|---|---|
@@ -15,7 +17,7 @@ A small local-first Agent Skill for Taiwan Mandarin. Preview text with a device 
 
 ## 打開就能試聽
 
-下載專案、解壓縮，直接用瀏覽器開啟 `skills/tw-voice-lite/preview.html`。若在 GitHub 點進檔案，請用 **Download raw file** 下載後在本機開啟。
+用瀏覽器開啟[試聽頁](https://jimmy10107.github.io/tw-voice-lite/preview.html)。想離線使用，可以下載專案、解壓縮，再開啟 [skills/tw-voice-lite/preview.html](skills/tw-voice-lite/preview.html)。[互動教學頁原始檔](docs/index.html)也在專案裡。
 
 貼上這兩句，選一個聲音，先把語速調成 0.95 倍，再試著把句間停頓從 300 改成 500 毫秒。
 
@@ -25,7 +27,9 @@ A small local-first Agent Skill for Taiwan Mandarin. Preview text with a device 
 
 ## 安裝成 Agent Skill
 
-將 [skills/tw-voice-lite](skills/tw-voice-lite/) 整個資料夾放入支援 Agent Skills 的用戶端。Codex 個人目錄為 `~/.agents/skills/`，專案目錄為 `.agents/skills/`。使用支援 ZIP 匯入的用戶端時，壓縮單一 `tw-voice-lite` 技能目錄，保留 SKILL.md、agents、scripts、LICENSE 與 preview.html。開新對話後可明確點名 `$tw-voice-lite`，自然語言自動選用依用戶端而定。
+1. [下載 Skill 壓縮檔](https://jimmy10107.github.io/tw-voice-lite/v1.0.1/tw-voice-lite-v1.0.1-skill.zip)。支援 ZIP 匯入的用戶端可直接匯入。若已有完整原始碼，可直接取用 [skills/tw-voice-lite](skills/tw-voice-lite/) 資料夾。
+2. 手動安裝時，將解壓後的 `tw-voice-lite` 整個資料夾放進技能目錄。Codex 個人目錄為 `~/.agents/skills/`，專案目錄為 `.agents/skills/`。個人安裝完成後，應可找到 `~/.agents/skills/tw-voice-lite/SKILL.md`。
+3. 開新對話，附上素材，試試下方的說法。自動選用取決於用戶端，若要指定這個 Skill，可在提示詞加上 `$tw-voice-lite`。
 
 > 繁體中文配音，保留原稿。請把附件調慢 5%，音高降一個半音，另存 WAV。
 
