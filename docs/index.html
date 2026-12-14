@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>「接著」怎麼念成了「接住」？｜TW Voice Lite 配音實作</title>
+<style>
+:root{--paper:#faf7ef;--ink:#173831;--muted:#49635b;--green:#066451;--rust:#9c3e23;--line:#cbd4c8;--tint:#e6eee4;--light:#d4f3ad;--serif:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;--sans:system-ui,"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.94 var(--sans);overflow-wrap:anywhere}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--rust)}button,input{font:inherit}button,label.pick{display:inline-flex;justify-content:center;align-items:center;padding:8px 15px;min-height:44px;border:1px solid var(--green);background:transparent;border-radius:8px;cursor:pointer;color:var(--green);font:600 15px/1.5 var(--sans)}button:hover:not(:disabled){background:var(--tint)}button:disabled{opacity:.53;cursor:default}:focus-visible,label:focus-within{outline:3px solid #ec814e;outline-offset:4px}
+.skip{position:absolute;left:-500px;background:white;padding:8px}.skip:focus{left:10px;z-index:5}
+.wrap{width:min(1120px,92%);margin-inline:auto}.mast,.brand,.meta,.controls,.labelbar{display:flex;align-items:center;gap:12px}.mast,.labelbar{justify-content:space-between}.mast{padding:23px 0;border-bottom:1px solid var(--line);font-size:15px}.brand{font:bold 19px/1.4 var(--sans);letter-spacing:-.5px}.meta{font-weight:550;gap:22px}.meta a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;padding:58px 0;align-items:center;border-bottom:1px solid var(--line)}
+.kicker,.labelbar,.num,aside .head{font:650 13px/1.6 var(--sans);letter-spacing:.12em}.kicker,.num{color:var(--rust)}h1,h2{font-family:var(--serif);line-height:1.35;margin:0;font-weight:750}h1{font-size:clamp(40px,4.48vw,58px);margin:14px 0 21px;letter-spacing:-.04em}h1 em{font-style:normal;color:var(--rust)}.intro{line-height:1.85;margin:0;color:#29463e}
+.lab{background:#123e36;color:white;border-radius:20px;padding:30px 32px}.labelbar{color:var(--light);letter-spacing:.08em}.labelbar span:last-child{font-weight:450;letter-spacing:0;color:#c2ded2}
+.lab blockquote{padding:0;margin:19px 0 21px;border:0;background:none;color:white;font:600 24px/1.75 var(--serif)}.lab p{margin:0}.lab strong{color:var(--light);border-bottom:2px solid #93c78a}.lab .small{color:#d5e4dc;font-size:14px;line-height:1.65;margin-top:14px}.lab .question{font-size:15px;margin:0 0 10px}.answers{display:flex;gap:8px;flex-wrap:wrap}.answers button,.lab label.pick{color:white;border-color:#8db7a8;font-weight:500;flex:1;padding:7px 9px}.answers button:hover:not(:disabled),.answers button[aria-pressed="true"],.lab label:hover{background:var(--light);color:#173831;border-color:var(--light)}#answer{min-height:3.3em}.tracks{display:grid;gap:11px}.track{display:grid;grid-template-columns:24px 1fr;align-items:center;gap:9px}.track b{color:var(--light);font-size:16px}audio{width:100%;height:44px;min-width:0}.lab details{font-size:14px;border-top:1px solid #466b61;padding-top:10px;margin-top:13px}.lab summary{cursor:pointer;min-height:36px;color:#e5f5e7}.lab label.pick{display:flex;position:relative;overflow:hidden}.pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.track audio[hidden]{display:none}
+.body{display:grid;grid-template-columns:218px minmax(0,760px);gap:7%;margin-top:44px}aside{align-self:start;position:sticky;top:36px}aside nav{display:grid;gap:4px}aside .head{color:var(--muted);margin-bottom:13px}aside a{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;text-decoration:none;min-height:44px;padding:5px 0;border-bottom:1px solid var(--line)}aside a span{font:14px monospace;color:var(--rust)}aside a.active{font-weight:700;color:var(--green)}
+article{min-width:0}article>p:first-child{margin:0}article p{margin:17px 0}h2{font-size:clamp(26px,3vw,35px);margin:42px 0 17px;padding-top:36px;border-top:1px solid var(--line);scroll-margin-top:12px}h2:first-of-type{border-top:0;margin-top:5px;padding-top:28px}.num{display:block;margin-bottom:5px}h3{font:700 22px/1.5 var(--sans);margin:35px 0 10px}article strong{color:var(--green)}article blockquote{border-left:3px solid var(--rust);padding:16px 24px;margin:0 0 22px;background:#f2ecdf;color:#613521}article blockquote p{margin:0}article blockquote:nth-of-type(2){background:var(--tint);border-color:var(--green);color:var(--ink)}
+table{width:100%;font-size:16px;line-height:1.7;border-collapse:collapse;margin:22px 0}td,th{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:650;background:var(--tint)}td:nth-child(1){font-weight:600}ul{padding-left:22px;font-size:16.5px}li{margin-bottom:18px}li::marker{color:var(--rust)}
+.example{background:#e7eee6;border-radius:12px;padding:20px 24px;margin:15px 0 25px}pre{margin:0;white-space:pre-wrap;line-height:1.85;font-size:16px;overflow-wrap:anywhere}pre code{font-family:var(--sans)}pre.bash code{font:14px/1.8 ui-monospace,monospace}.example button{display:flex;margin:15px 0 0 auto;background:white;min-width:103px}
+.clock{padding:17px 22px 20px;background:#fff;border:1px solid var(--line);border-radius:12px}.clock span{font-size:15px;color:var(--muted)}.controls{flex-wrap:wrap;margin:10px 0 9px}.controls button:first-child:not(:disabled){color:white;background:var(--green)}.clock output{font-size:16px;line-height:1.7;display:block}.clock button.ready{background:var(--light);border-color:var(--green)}
+footer{font-size:14px;border-top:1px solid var(--line);padding:20px 0 40px;margin-top:50px;display:flex;justify-content:space-between;color:var(--muted)}
+@media(max-width:940px){.hero{grid-template-columns:1fr 1fr;gap:27px}.lab{padding:23px}.body{grid-template-columns:166px minmax(0,1fr);gap:4%}.lab blockquote{font-size:21px}.wrap{width:92%}}
+@media(max-width:780px){body{font-size:17px}.hero,.body{display:block}.hero{padding:32px 0}.lab{margin-top:24px}.mast{padding:16px 0}.meta{gap:12px;font-size:14px}.body{margin-top:24px}aside{position:static;margin-bottom:25px}aside nav{display:flex;gap:6px 14px;flex-wrap:wrap}aside a{font-size:14px;gap:4px}aside .head{display:none}.brand{font-size:17px}.lab blockquote{font-size:22px}h1{font-size:clamp(34px,8vw,46px)}h2{margin-top:30px;padding-top:27px}.wrap{width:90%}.example{padding:16px}}
+@media(max-width:590px){.meta a:first-child{display:none}.brand{gap:8px}.lab{padding:21px 18px}.lab blockquote{font-size:20px}.labelbar{font-size:12px}.answers button{padding:6px}.clock{padding:14px}table,tbody,tr,td{display:block}thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}td{display:grid;grid-template-columns:36% 1fr;gap:6px;padding:9px 4px;border-bottom:0}td:first-child{background:var(--tint);padding:9px 6px}td:before{content:attr(data-label);color:var(--muted);font-size:14px;font-weight:500}tr{margin-bottom:14px;border-bottom:1px solid var(--line)}.example pre{font-size:15px}footer{gap:12px;flex-wrap:wrap}}
+@media print{.body,.hero{display:block}.lab{color:#173831;background:white;border:1px solid #777;margin:20px 0}.meta,aside,button,.controls,.answers,.clock,.lab details,audio,.tracks{display:none!important}.lab *{color:#173831!important}h2,h3{break-after:avoid}pre,tr,blockquote{break-inside:avoid}}
+</style>
+</head>
+<body id="top"><a class="skip" href="#main">跳到教學內文</a>
+<header class="mast wrap"><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006951"/><path d="M6 16v4m6-9v14m6-19v24m6-15v8m6-7v4" fill="none" stroke="#fffce4" stroke-width="2.7" stroke-linecap="round"/><path d="m24 9 5-3" stroke="#ffb375" stroke-width="3" stroke-linecap="round"/></svg>TW Voice Lite</div><nav class="meta" aria-label="快速導覽"><a href="#s3">複製提示詞</a><a href="#s4">來源與授權</a></nav></header>
+<main class="wrap" id="main">
+<section class="hero"><div><div class="kicker">台灣華語　／　AI 教學旁白實作</div>
+<h1>「接著」怎麼<br>念成了<em>「接住」</em>？</h1>
+<p class="intro">我在做教學網站的旁白時，遇到一個很容易漏掉的問題。稿子沒寫錯，轉回來的逐字稿也有「接著」這兩個字。直到我把送進語音模型的音節攤開來看，才發現「著」被指定成了「住」的讀音。</p></div>
+<div class="lab"><div class="labelbar"><span>選字練習</span><span>繁體中文配音</span></div><blockquote><p>請重新啟動。<br><strong>接著</strong>調整音量，播放一段音樂。</p></blockquote>
+<p class="question">如果是你，「著」會怎麼念？</p>
+<div class="answers"><button aria-pressed="false" data-why="ㄓㄨˋ 可以用在「著作」。模型在這句也選了它，於是「接著」聽來像「接住」。">ㄓㄨˋ</button><button aria-pressed="false" data-why="對。「接著」表示下一步，這裡用輕聲 ˙ㄓㄜ。試著再念一次，讓重音落在「調整音量」。">˙ㄓㄜ</button><button aria-pressed="false" data-why="「睡著」的著讀 ㄓㄠˊ。這裡要帶出下一步，再選一次看看。">ㄓㄠˊ</button></div>
+<p class="small" id="answer" aria-live="polite">選一個注音試試。再把「昨天他睡著了」念一遍，看看有什麼不同。</p>
+<details><summary>載入自己的兩段試音</summary><p class="small">可使用第 05 節產生的檔案，只在本機播放。</p><div class="tracks"><div class="track"><b>A</b><div><label class="pick">選取 A 音檔<input type="file" accept="audio/*" data-player="playA"></label><audio controls hidden id="playA" aria-label="試聽 A"></audio></div></div><div class="track"><b>B</b><div><label class="pick">選取 B 音檔<input type="file" accept="audio/*" data-player="playB"></label><audio controls hidden id="playB" aria-label="試聽 B"></audio></div></div></div></details>
+</div></section>
+<div class="body"><aside><div class="head">這一課</div><nav aria-label="文章目錄"><a href="#s1"><span>01</span>拆解一個字</a><a href="#s2"><span>02</span>跟著畫面做</a><a href="#s3"><span>03</span>寫給 AI 的指令</a><a href="#s4"><span>04</span>語料與授權</a><a href="#s5"><span>05</span>重做實驗</a></nav></aside>
+<article><p>如果你也請 Codex 或 Claude 幫忙配音，可以先拿這一句做實驗。先聽「接著」，再看畫面上留給學員操作的時間夠不夠。這兩個問題，改法完全不同。</p>
+<h2 id="s1"><span class="num">01</span>只改一個字，聽聽差多少</h2>
+<p>我用同一份稿、同一個 Breeze2-VITS 模型和聲線，語速設為 0.90 倍，句間多留 250 毫秒。A 版關掉「接著」這條詞組提示，B 版打開。逐字比較後，兩版送進合成器的音節只差「著」。</p>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">版本</th>
+<th scope="col">合成器收到的讀音</th>
+<th scope="col">整段時長</th>
+<th scope="col">Whisper 寫出的目標詞</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="版本">A　沿用模型詞典</td>
+<td data-label="合成器收到的讀音">ㄐㄧㄝ ㄓㄨˋ</td>
+<td data-label="整段時長">4.476 秒</td>
+<td data-label="Whisper 寫出的目標詞">接著</td>
+</tr>
+<tr class="even">
+<td data-label="版本">B　補上詞組讀音</td>
+<td data-label="合成器收到的讀音">ㄐㄧㄝ ˙ㄓㄜ</td>
+<td data-label="整段時長">4.511 秒</td>
+<td data-label="Whisper 寫出的目標詞">接著</td>
+</tr>
+</tbody>
+</table>
+<p>這句話的「接著」是說下一步要做什麼。教育部《重編國語辭典修訂本》的<a href="https://dict.revised.moe.edu.tw/dictView.jsp?ID=89972">「接著」第二義</a>可以核對這個用法。可以再念一遍「他<a href="https://dict.concised.moe.edu.tw/dictView.jsp?ID=35742">睡著</a>了」，這次「著」讀 ㄓㄠˊ。把整份稿的「著」都改成輕聲，下一個錯字就出現了。</p>
+<p><strong>這次轉寫還有一個意外。</strong> 兩版都把「<a href="https://dict.concised.moe.edu.tw/dictView.jsp?ID=234">播放</a>」寫成「步放」，B 版又把「音量」寫成「一輛」。這提醒我回去聽這幾個地方。單看辨識結果，沒辦法分清是合成咬字、連讀，還是辨識器選錯字。兩份逐字稿都沒全對，也不能拿這一次實驗證明整段旁白已經自然。</p>
+<p>我把「接著」的修正寫進<a href="../skills/tw-voice-lite/scripts/readings.py">詞組表</a>，再加上<a href="../tests/test_speak.py">測試</a>，同時檢查「接著」和「睡著」。這樣以後調整詞表，重跑測試就能知道有沒有連帶改錯其他用法。</p>
+<h2 id="s2"><span class="num">02</span>讓學員來得及按下一步</h2>
+<p>有些句子每個字都念對了，聽起來還是像在趕進度。我會先把網站上的字和旁白拆開來寫。</p>
+<p><strong>畫面上的說明</strong></p>
+<blockquote>
+<p>請於重新啟動完成後，進行音量調整並播放一段音樂。</p>
+</blockquote>
+<p><strong>我會放進配音稿的三句話</strong></p>
+<blockquote>
+<p>先重新啟動。</p>
+<p>等畫面回來，再調整音量。</p>
+<p>現在，放一段音樂聽聽看。</p>
+</blockquote>
+<p>第一句說完，畫面還在轉圈，就讓旁白先停下來。音量滑桿出現，再說第二句。學員還在找滑桿時，第三句可以等一下。按鈕名稱、數值和「先不要關閉」這種限制要保留。若任務是逐字朗讀，就保留原文，只調句界和停頓。</p>
+<h3 id="換你試一次">換你試一次</h3>
+<p>同一個聲音、同一份稿，先在兩句之間加 250 毫秒，再換成 800 毫秒。跟著畫面實際按一次，記下第二句開始時，手指是不是還在找上一個按鈕。我用這三句做了兩份試音。短版 6.595 秒，長版 7.695 秒。兩個句界各多等 0.55 秒，總共多出 1.10 秒，沒有把字拉長。這兩個數字只是拿來比較。真的遇到重新啟動，請對齊畫面回來的時間。</p>
+<div class="clock" style="margin-top:14px"><strong>用裝置試聽這三句</strong>
+<div class="controls"><button id="short" disabled>加 250 毫秒</button><button id="long" disabled>加 800 毫秒</button><button id="stopVoice" disabled>停止</button></div>
+<output id="speaking" aria-live="polite">找不到本機台灣華語聲線。可以自己朗讀三句，或用第 05 節的方式合成。</output></div>
+<div class="clock"><strong>試試看，你要多久才能按下去？</strong><br><span>等「調整音量」出現，再用滑鼠、觸控或鍵盤按下。</span><div class="controls"><button id="start">開始計時練習</button><button id="target" disabled>等待畫面</button></div><output id="result" aria-live="polite">從按鈕亮起才開始計時。可略過這個練習。</output></div><p>下載<a href="../skills/tw-voice-lite/preview.html">裝置試聽頁</a>後，可貼入純文字逐句播放。裝置要有本機台灣華語聲線。瀏覽器和本次實驗用的是不同引擎，裝置試聽適合比較停頓，無法重現上面的注音控制。</p>
+<h3 id="我怎麼判斷該改哪裡">我怎麼判斷該改哪裡</h3>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">聽到的問題</th>
+<th scope="col">我先動哪裡</th>
+<th scope="col">怎麼驗收</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="聽到的問題">銀行的「行」念成 ㄒㄧㄥˊ</td>
+<td data-label="我先動哪裡">補「銀行」整詞的 ㄧㄣˊ ㄏㄤˊ</td>
+<td data-label="怎麼驗收">再測「行動」，保留 ㄒㄧㄥˊ</td>
+</tr>
+<tr class="even">
+<td data-label="聽到的問題">每個字一樣重</td>
+<td data-label="我先動哪裡">把句子縮成一次一個動作，保留關鍵名詞</td>
+<td data-label="怎麼驗收">不看字幕，說得出下一步要按哪裡</td>
+</tr>
+<tr class="odd">
+<td data-label="聽到的問題">尾字和下一句黏在一起</td>
+<td data-label="我先動哪裡">先留句間空白，再試小幅降速</td>
+<td data-label="怎麼驗收">尾字清楚，下一個動作對得上畫面</td>
+</tr>
+<tr class="even">
+<td data-label="聽到的問題">聲音太尖或太小</td>
+<td data-label="我先動哪裡">太尖試降一個半音，太小另試增益 2 dB</td>
+<td data-label="怎麼驗收">同一音量下比較音色，另外確認音量與爆音</td>
+</tr>
+</tbody>
+</table>
+<p>想修咬字，先回到那一句重配。調低音高不會把「接住」變回「接著」。也不用刻意去掉所有捲舌，或在句尾塞滿「啦、喔、齁」。讓熟悉台灣華語的人聽一次，問他哪一個字需要倒回去聽，通常比問「像不像 AI」更有用。</p>
+<h2 id="s3"><span class="num">03</span>我怎麼請 Codex 或 Claude 協作</h2>
+<p>我把查音、整理台灣語料、查模型授權、合成和校稿拆開做。代理負責找出選項、改稿、執行程式和記錄差異。這次發聲的是 Breeze2-VITS，轉寫用 Whisper。下列指令也可以交給 Claude；這份實驗沒有拿兩個代理做音質評比。用戶端能不能產出 WAV，取決於它實際能使用的語音引擎和執行環境。</p>
+<h3 id="第一輪只改稿">第一輪只改稿</h3>
+<pre class="text"><code>請把下方教學文字整理成自然的台灣華語旁白，像在學員旁邊示範。
+請分欄列出畫面原文、口語稿、學員要做的動作、下一句開始的畫面條件。
+保留按鈕原名、數值、單位、否定和操作順序。每句只帶一個動作。
+圈出可能念錯的整詞，依上下文給注音。查不到的專名標成待確認。
+先不要合成，也不要把私人稿件送到其他服務。
+
+原文：請於重新啟動完成後，進行音量調整並播放一段音樂。</code></pre>
+<h3 id="第二輪只改一件事">第二輪只改一件事</h3>
+<pre class="text"><code>請用同一份稿件、聲線、模型、速度和停頓做 A、B 兩版。
+A 保留原來的詞典讀法，B 只把「接著」指定成 ㄐㄧㄝ ˙ㄓㄜ。
+若有 TW Voice Lite 的完整原始碼和已授權模型，可執行 docs/compare.py。
+保存兩版 WAV、送入合成器的音節與實測時長，原稿不要改。
+再用不提示原稿的語音辨識回查。另列需要真人回聽的字和原因。
+若不能執行，請只提供校音稿、操作步驟和未驗證項目。
+
+測試稿：請重新啟動。接著調整音量，播放一段音樂。</code></pre>
+<p>修好讀音後，我才換下一輪測語速或停頓。若只有一次特殊用法，我會直接在合成稿標註，例如「兩位[同行]{ㄊㄨㄥˊ ㄏㄤˊ}一起[同行]{ㄊㄨㄥˊ ㄒㄧㄥˊ}」。前面是同業，後面是一起走。這個格式只給 TW Voice Lite 的 speak.py，畫面字幕仍然顯示原句。</p>
+<h2 id="s4"><span class="num">04</span>我怎麼把語料和工具接起來</h2>
+<p>我先用字典和詞表找可能讀錯的地方，再用公開短句估算節奏。最後我把流程拆成三個入口。網頁用裝置聲線試聽節奏。製作固定 WAV 時，先看手動注音，再查輕量版的 44 組讀音提示，其餘字交給模型詞典。拿到現成錄音，就用 FFmpeg 改速度、音高和音量。這套做法沒有重新訓練模型。</p>
+<h3 id="我從-996-句朗讀得到的起點">我從 996 句朗讀得到的起點</h3>
+<p>數位發展部數位產業署提供的 <a href="https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw-sample/tree/ae716234c7188e2b87431b7c1a8a18036819b334">Taiwan Tongues 台灣華語示例</a>整理自 Mozilla Common Voice 22.0。我從 1,267 組測試音檔與文字中，挑出 996 句長度為 6 到 24 個純漢字的短句，扣掉頭尾靜音，保留句內停頓。中間一半落在每秒 3.33 到 4.74 字，中位數為 <strong>每秒 4.01 字</strong>。</p>
+<p>例如一個 6 秒鏡頭，若希望留 2 秒讓人操作，第一稿就先寫約 16 個念出來的字。遇到「3.05%」，要按「百分之三點零五」估時。這批資料是短句朗讀，不能代表所有台灣人的日常對話，也不能拿 4.01 直接當語音引擎的倍速。</p>
+<p>量測時將錄音解碼為 16 kHz 單聲道，用 20 毫秒一格的均方根音量，取超過該句最大值 4% 的首末格為界。這是估算，門檻改變會影響結果。<a href="pace.py">量測程式</a>保留了版本和檔案雜湊。</p>
+<h3 id="來源用途和授權">來源、用途和授權</h3>
+<ul>
+<li><strong>教育部辭典與拼音。</strong> 用<a href="https://dict.concised.moe.edu.tw/">簡編本</a>和<a href="https://dict.revised.moe.edu.tw/">重編本</a>查整詞，另查<a href="https://crptransfer.moe.gov.tw/">教育部拼音系統</a>。本篇提供條目連結及自編例句。若要重製辭典或錄音，依<a href="https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html">各項公眾授權</a>確認版本、署名和禁止改作等要求。</li>
+<li><strong>小麥注音與拼音表。</strong> 完整研究版曾用 <a href="https://github.com/openvanilla/McBopomofo/tree/f7e5c1c27daf02139879eea891d902d8b647d8b0/Source/Data">McBopomofo</a> 查候選音，並核對<a href="https://www.boca.gov.tw/cp-2-4226-c0eff-1.html">外交部領事事務局拼音表</a>。前者採 MIT，使用時保留<a href="https://github.com/openvanilla/McBopomofo/blob/f7e5c1c27daf02139879eea891d902d8b647d8b0/LICENSE.txt">原授權</a>，後者依<a href="https://www.boca.gov.tw/cp-341-630-2b11c-1.html">政府資料開放授權</a>標示來源與修改。輕量版只帶小型詞組提示，沒有整部輸入法詞庫或護照表。</li>
+<li><strong>數產署與中研院。</strong> 上述<a href="https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw-sample">華語樣本</a>標示 CC0-1.0，另遵守不得識別講者等使用條件。只使用彙整數值。<a href="https://tmc.ling.sinica.edu.tw/corpus_list_ch/">中研院台灣華語語料庫</a>用來了解自然對話研究，依<a href="https://tmc.ling.sinica.edu.tw/copyright_ch/">使用限制</a>未把受限語料納入工具、訓練或公開教材。</li>
+<li><strong>合成、辨識與音檔。</strong> 本次實測用<a href="https://huggingface.co/MediaTek-Research/Breeze2-VITS-onnx/tree/4592eb1dc4222707c7a6482d3df4bc263c441041">聯發科技研究團隊 Breeze2-VITS</a>、<a href="https://onnxruntime.ai/">ONNX Runtime</a>、<a href="https://github.com/ggml-org/whisper.cpp">Whisper.cpp</a> 與 <a href="https://ffmpeg.org/">FFmpeg</a>。<a href="https://cloud.google.com/text-to-speech/docs/phonemes">Google Cloud 拼音標記</a>和<a href="https://github.com/adi-gov-tw/Taiwan-Tongues-ASR-CE">數產署辨識模型</a>是研究過的其他選項，沒有參與這次 A、B 合成與轉寫。</li>
+</ul>
+<p><strong>公開分享時，我會把程式和聲音分開看。</strong> TW Voice Lite 的原創程式與教學文字採 <a href="../LICENSE">MIT 授權</a>，轉用時保留著作權及授權聲明。第三方模型、資料與聲音各有規定。這次使用的 Breeze2-VITS 版本未見明確列出模型商用與輸出再散布條件，因此公開版附程式與量測結果，不附模型或示範錄音。上課或公開播放可另錄自己的聲音，或採用已確認可公開使用的聲線。</p>
+<h2 id="s5"><span class="num">05</span>自己重做這個實驗</h2>
+<p>下載完整原始碼，在儲存庫根目錄執行。先看<a href="../README.md">安裝說明</a>和模型使用條件。若已有核對過的模型，可略過下載，改用現有模型資料夾。請使用新的輸出目錄。</p>
+<pre class="bash"><code>python3 -m pip install numpy onnxruntime
+python3 skills/tw-voice-lite/scripts/speak.py --download
+python3 docs/compare.py --model-dir breeze2-assets --out comparison</code></pre>
+<p>播放 comparison 裡的 A.wav、B.wav，對照 report.json 的 word_input、changed_indices 與 seconds。這次的差異在從零起算的第 7 號位置「著」，計入標點。換電腦或執行環境時，音訊和辨識結果可能略有差異。</p>
+<p>重做三句旁白的停頓實驗時，用同一份文字和語速。下列指令採用預設的 breeze2-assets 模型資料夾。</p>
+<pre class="bash"><code>python3 skills/tw-voice-lite/scripts/speak.py --text &quot;先重新啟動。等畫面回來，再調整音量。現在，放一段音樂聽聽看。&quot; --speed 0.90 --gap-ms 250 --out short.wav
+python3 skills/tw-voice-lite/scripts/speak.py --text &quot;先重新啟動。等畫面回來，再調整音量。現在，放一段音樂聽聽看。&quot; --speed 0.90 --gap-ms 800 --out long.wav</code></pre>
+<p>選做回查需要 FFmpeg。以下第一個辨識指令在缺少模型時下載約 148 MB。最後一行會另行下載約 36 MB 的公開示例，僅用於重算語速。</p>
+<pre class="bash"><code>python3 -m pip install pywhispercpp==1.5.1
+python3 docs/check_asr.py comparison/A.wav --plan comparison/report.json --download
+python3 docs/check_asr.py comparison/B.wav --plan comparison/report.json
+python3 docs/pace.py --adi-test</code></pre>
+<h3 id="帶回自己的課試試">帶回自己的課試試</h3>
+<p>挑一句學員常跟不上的旁白。先不要給他看字幕，請他說出聽到的動作，再請他照著畫面做一次。第一遍如果聽錯字，查讀音。第二遍如果來不及按，改停頓。留下這一句的原稿、改法和原因，下次才知道哪個調整值得保留。</p></article></div>
+<footer><span>TW Voice Lite　／　教學筆記 · MIT</span><a href="#top">回到開頭 ↑</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const choices=document.querySelectorAll('.answers button');
+choices.forEach(b=>b.onclick=()=>{
+  choices.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+  $('answer').textContent=b.dataset.why;
+});
+document.querySelectorAll('audio').forEach(a=>a.onplay=()=>document.querySelectorAll('audio').forEach(o=>{if(o!==a)o.pause()}));
+document.querySelectorAll('.pick input').forEach(input=>input.onchange=()=>{
+ const file=input.files[0];if(!file)return;
+ const player=$(input.dataset.player);
+ if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);
+ player.src=URL.createObjectURL(file);
+ player.hidden=false;
+ player.onerror=()=>{player.hidden=true;input.parentElement.firstChild.textContent='無法播放，請重新選檔'};
+ input.parentElement.firstChild.textContent='更換音檔';
+});
+document.querySelectorAll('pre').forEach(pre=>{
+ const box=document.createElement('div');box.className='example';pre.replaceWith(box);box.append(pre);
+ const btn=document.createElement('button');box.append(btn);
+ const label=pre.classList.contains('bash')?'複製指令':'複製提示詞';btn.textContent=label;
+ btn.onclick=async()=>{
+   const rng=document.createRange();rng.selectNodeContents(pre);const sel=getSelection();
+   try{await navigator.clipboard.writeText(pre.textContent);btn.textContent='已複製 ✓'}
+   catch{sel.removeAllRanges();sel.addRange(rng);if(document.execCommand('copy'))btn.textContent='已複製 ✓';else btn.textContent='已選取，請手動複製'}
+   setTimeout(()=>btn.textContent=label,2500)
+ }
+});
+const start=$('start'),target=$('target'),result=$('result');let timer=0,t0=0;
+function reset(){target.disabled=true;target.classList.remove('ready');start.disabled=false;start.textContent='再試一次';target.textContent='等待畫面'}
+start.onclick=()=>{
+ start.disabled=true;result.textContent='等按鈕變亮，看到「調整音量」就按下。';
+ timer=setTimeout(()=>{
+  target.disabled=false;target.textContent='調整音量';target.classList.add('ready');t0=performance.now();
+  timer=setTimeout(()=>{reset();result.textContent='本輪已結束。可以再試一次，或直接跟著自己的影片實測。'},15000)
+ },1000+Math.random()*900)
+};
+target.onclick=()=>{
+ clearTimeout(timer);const dt=Math.round(performance.now()-t0);reset();
+ result.textContent='這次用了 '+dt+' 毫秒。'+(dt<=250?'兩種停頓都夠你按一下。':dt<=800?'250 毫秒時你還沒按完，800 毫秒比較從容。':'兩種停頓都可能太短。讓下一句再晚一點開始。')+' 這只量到一次點擊，實際操作還要留時間。'
+};
+const headings=[...document.querySelectorAll('h2')];
+function update(){const h=headings.filter(h=>h.getBoundingClientRect().top<165).pop()||headings[0];document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',a.hash==='#'+h.id))}
+addEventListener('scroll',update,{passive:true});update();
+const synth=window.speechSynthesis,spoken=['先重新啟動。','等畫面回來，再調整音量。','現在，放一段音樂聽聽看。'];
+let vo=null,queue=0,timeout,uttering=null;
+function available(){
+ if(!synth||!window.SpeechSynthesisUtterance)return;
+ vo=synth.getVoices().find(v=>v.localService&&/^zh[-_](?:Hant[-_])?TW$/i.test(v.lang));
+ $('short').disabled=$('long').disabled=!vo;
+ if(vo)$('speaking').textContent='本機試聽使用 '+vo.name+'。裝置本身也會依標點停頓。';
+}
+function cancelTalk(){
+ ++queue;clearTimeout(timeout);if(uttering)synth.cancel();uttering=null;
+ $('stopVoice').disabled=true;
+}
+function beginTalk(gap){
+ cancelTalk();document.querySelectorAll('audio').forEach(a=>a.pause());
+ const version=queue,voice=vo;
+ $('stopVoice').disabled=false;
+ function speak(n){
+  if(version!==queue)return;
+  const u=new SpeechSynthesisUtterance(spoken[n]);uttering=u;
+  u.lang=voice.lang;u.voice=voice;u.rate=1;
+  $('speaking').textContent=(n+1)+' / 3　'+spoken[n];
+  u.onend=()=>{
+   if(version!==queue)return;
+   uttering=null;
+   if(n===2){$('speaking').textContent='播完了。你在第幾句需要多一點時間？';$('stopVoice').disabled=true;return}
+   $('speaking').textContent='停頓 '+gap+' 毫秒';timeout=setTimeout(()=>speak(n+1),gap)
+  };
+  u.onerror=()=>{if(version===queue){cancelTalk();$('speaking').textContent='這個裝置暫時無法播放。請確認本機台灣華語語音已下載。'}};
+  synth.speak(u)
+ }
+ speak(0)
+}
+$('short').onclick=()=>beginTalk(250);$('long').onclick=()=>beginTalk(800);
+$('stopVoice').onclick=()=>{cancelTalk();$('speaking').textContent='已停止播放。'};
+if(synth)synth.addEventListener('voiceschanged',available);
+document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',cancelTalk));
+available();
+</script></body></html>

@@ -4,7 +4,7 @@
 
 A small local-first Agent Skill for Taiwan Mandarin. Preview text with a device voice, adjust existing audio with FFmpeg, or optionally synthesize a WAV on CPU. No API keys.
 
-[試聽頁](skills/tw-voice-lite/preview.html) · [Skill 使用指引](skills/tw-voice-lite/SKILL.md) · [MIT 授權](LICENSE)
+[教學文章](docs/guide.md) · [互動教學頁](docs/index.html) · [試聽頁](skills/tw-voice-lite/preview.html) · [Skill 使用指引](skills/tw-voice-lite/SKILL.md) · [MIT 授權](LICENSE)
 
 | 你手上的素材 | 怎麼做 | 需要什麼 |
 |---|---|---|
