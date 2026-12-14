@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>台灣華語試聽室 · TW Voice Lite</title>
+<style>
+:root{--ink:#1c3430;--muted:#526861;--accent:#006951;--line:#dfe6e0;--paper:#f5f6ef;--warm:#b74826;--mint:#e8f5ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+main,header{max-width:1120px;margin:auto;padding:0 36px}
+header,.row,.controls,button,.badge{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+header{height:80px;border-bottom:1px solid #d9e0d8}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:19px;letter-spacing:-.4px}
+.brand svg{width:34px;height:34px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.badge,small,.hint,#progress{font-size:14px;color:var(--muted)}
+.badge{gap:6px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.3;margin:36px 0 7px;font-weight:750;letter-spacing:.02em}
+p{margin:0}
+.lead{color:var(--muted);margin-bottom:25px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:22px}
+section,aside{min-width:0;background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 3px 5px #203a3004}
+h2,h3{font-size:20px;margin:0}
+h3{font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--accent)}
+button,input,select{cursor:pointer}
+button{font-size:15px;font-weight:600;padding:9px 15px;min-height:44px;border:1px solid #cfdbd4;background:white;border-radius:11px;justify-content:center}
+button:not(:disabled):hover{background:var(--mint);border-color:#99bab0}
+button:disabled,select:disabled{cursor:default;color:#72857e;background:#f2f4f2;border-color:var(--line);opacity:1}
+:focus-visible{outline:3px solid #e8794a;outline-offset:2px}
+textarea,select{display:block;width:100%;padding:12px;border:1px solid #b8c9c1;border-radius:11px;background:#fbfcf9}
+textarea{resize:vertical;line-height:1.95;font-size:18px;padding:16px;margin:15px 0;min-height:152px}
+.primary{background:var(--accent);color:#fff;border-color:transparent;padding:9px 21px}
+.primary:not(:disabled):hover{background:#004e3d}
+#progress{margin-left:auto;font-size:13px}
+.separate{border-top:1px solid var(--line);margin:22px 0 14px;padding-top:18px;flex-wrap:wrap}
+#sentences{display:grid;gap:6px;max-height:260px;overflow-y:auto;padding:4px;margin:0 -4px}
+#sentences button{border-color:transparent;justify-content:flex-start;text-align:left;line-height:1.65;padding:10px;gap:13px;font-weight:500;background:#f6f8f5;color:var(--ink)}
+#sentences button:hover:not(:disabled),#sentences button[aria-current]{background:var(--mint);color:var(--accent);border-color:#b5d9c7}
+#sentences span{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+#sentences b{font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
+#sentences svg{width:15px;color:var(--accent)}
+#reset{font-size:14px;min-height:36px;padding:3px 7px;color:var(--accent);background:none;border-color:transparent}
+#reset:hover{background:var(--mint)}
+label{font-size:15px;font-weight:600}
+.voice{display:block;margin:15px 0 7px}
+#availability{margin-top:8px;overflow-wrap:anywhere}
+.warn{color:#8d381d;background:#fff1e7;padding:10px 12px;border-radius:9px}
+.range{margin-top:16px}
+output{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--accent)}
+input[type=range]{display:block;width:100%;margin:2px 0;height:25px}
+.files{display:flex;gap:9px;margin-top:19px;flex-wrap:wrap}.files button{flex:auto;padding:9px 11px;color:var(--accent)}
+#notice{margin-top:10px}#noVoice{display:none}
+footer{margin:19px 0 36px;text-align:center}
+#failure{margin-top:12px}
+@media(max-width:790px){
+main,header{padding:0 18px}
+#noVoice:not([hidden]){display:block;margin-top:10px;color:var(--warm);font-size:14px}
+header{height:64px}
+.grid{grid-template-columns:1fr;gap:14px}
+section,aside{padding:18px;border-radius:16px}
+h1{margin-top:22px}
+.lead{margin-bottom:18px;font-size:15px}
+textarea{padding:12px;font-size:17px}
+}
+@media(max-width:460px){
+main,header{padding:0 12px}.controls{flex-wrap:wrap}.controls button{flex:auto;padding:9px}
+#progress{width:100%;margin:0}.brand{font-size:17px;gap:6px}
+.badge{font-size:13px}.badge svg{height:15px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#006951" stroke="none"/><path d="M6 16v4m6-9v14m6-19v24m6-15v8m6-7v4" stroke="#fffce4" stroke-width="2.7"/><path d="m24 9 5-3" stroke="#ffb375" stroke-width="3"/></svg>TW Voice Lite</div>
+  <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>只用裝置語音</div>
+</header>
+<main>
+<h1>台灣華語試聽室</h1>
+<p class="lead">貼上旁白，調整聲音，再挑一句聽聽看。</p>
+<noscript>請啟用 JavaScript 才能使用裝置語音。</noscript>
+<div class="grid">
+<section aria-labelledby="draftTitle">
+  <div class="row"><h2 id="draftTitle"><label for="draft" style="font-size:inherit;font-weight:inherit">朗讀稿</label></h2><small id="count"></small></div>
+  <textarea id="draft" spellcheck="false" autocomplete="off" autocorrect="off" rows="5" placeholder="在這裡貼上要試聽的文字…">今天下午，我們在車站門口見。
+經過銀行，記得先去領錢。
+晚上一起到河邊，聽場音樂會吧！</textarea>
+  <div class="controls">
+    <button class="primary" id="play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>全部播放</button>
+    <button id="stop" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>停止</button>
+    <span id="progress" role="status"></span>
+  </div>
+  <a id="noVoice" hidden href="#settings">未偵測到台灣華語，查看聲音設定</a>
+  <p id="failure" class="hint warn" role="alert" hidden></p>
+  <div class="row separate"><h3>逐句試聽</h3><small>句末標點或換行可分句</small></div>
+  <div id="sentences"></div>
+</section>
+<aside aria-labelledby="settings">
+  <div class="row"><h2 id="settings">聲音設定</h2><button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 9"/></svg>還原參數</button></div>
+  <label class="voice" for="voice">本機聲線 · zh-TW</label>
+  <select id="voice" disabled aria-describedby="availability"><option>正在讀取…</option></select>
+  <p class="hint" role="status" id="availability"></p>
+  <div class="range">
+    <div class="row"><label for="rate">語速</label><output for="rate"></output></div>
+    <input type="range" id="rate" min=".5" max="1.5" value="1" step=".05">
+  </div>
+  <div class="range">
+    <div class="row"><label for="pitch">音高</label><output for="pitch"></output></div>
+    <input type="range" id="pitch" min=".5" max="1.5" value="1" step=".05">
+  </div>
+  <div class="range">
+    <div class="row"><label for="volume">音量</label><output for="volume"></output></div>
+    <input type="range" id="volume" min="0" max="100" value="100" step="5">
+  </div>
+  <div class="range">
+    <div class="row"><label for="gap">句間額外停頓</label><output for="gap"></output></div>
+    <input type="range" id="gap" min="0" max="1500" value="300" step="50">
+  </div>
+  <p class="hint">音高採裝置相對值，1.00 為原聲。不同聲線支援的調整幅度會有差異。</p>
+  <div class="files"><button id="load">載入設定</button><input type="file" id="json" accept=".json,application/json" hidden>
+    <button id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下載設定（JSON）</button></div>
+  <p id="notice" class="hint" role="status" hidden></p>
+</aside>
+</div>
+<footer class="hint">稿件留在此頁。設定檔只包含聲線與參數，沒有稿件或音訊。</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const synth = window.speechSynthesis;
+const api = !!(synth && window.SpeechSynthesisUtterance);
+const controls = [...document.querySelectorAll('input[type=range]')];
+let voices = [], lines = [], epoch = 0, timer, current;
+const key = v => JSON.stringify([v.voiceURI,v.name,v.lang]);
+function localVoices() {
+  if (!api) return [];
+  try {
+    return synth.getVoices().filter(v=>v.localService === true && /^zh(?:-Hant)?-TW$/i.test(v.lang.replace(/_/g,'-')));
+  } catch { return []; }
+}
+function options() {
+  const picked = voices.find(v=>key(v)===$('voice').value);
+  return {voice:picked ? {name:picked.name, lang:picked.lang} : null,
+    rate:+$('rate').value, pitch:+$('pitch').value, volume:$('volume').value/100, gapMs:+$('gap').value};
+}
+const format='tw-voice-lite.web-speech.v1';
+function display() {
+  $('notice').hidden=true;
+  for (const c of controls) {
+    const unit = {rate:' ×',pitch:'（相對值）',volume:'%',gap:' 毫秒'}[c.id];
+    const value = ['pitch','rate'].includes(c.id) ? Number(c.value).toFixed(2) : c.value;
+    document.querySelector('output[for="'+c.id+'"]').value = value+unit;
+    c.setAttribute('aria-valuetext',value+unit);
+  }
+}
+function mark(index) {
+  document.querySelectorAll('[aria-current]').forEach(b=>b.removeAttribute('aria-current'));
+  const b=$('sentences').children[index];
+  if (b) b.setAttribute('aria-current','true');
+}
+function stop(message='') {
+  epoch++;
+  clearTimeout(timer);
+  if (current) {
+    current.onend = current.onerror = null;
+    current = null;
+    synth.cancel();
+  }
+  $('stop').disabled = true;
+  $('failure').hidden = true;
+  $('progress').textContent = message;
+  mark(-1);
+}
+function fail(message) {
+  stop();
+  $('failure').textContent=message;
+  $('failure').hidden=false;
+}
+function draw() {
+  lines = ($('draft').value.match(/[^。！？!?\r\n]+[。！？!?]*[」』”’）】》]*|[。！？!?]+/gu)||[])
+    .map(x=>x.trim()).filter(Boolean);
+  $('count').textContent=Array.from($('draft').value.replace(/\s/g,'')).length+' 字 · '+lines.length+' 句';
+  $('play').disabled = !voices.length || !lines.length;
+  const list=$('sentences');
+  list.replaceChildren();
+  lines.forEach((line,i)=>{
+    const b=document.createElement('button');
+    b.disabled=!voices.length;
+    b.innerHTML='<b></b><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+    b.firstChild.textContent=String(i+1).padStart(2,'0');
+    b.children[1].textContent=line;
+    if (b.disabled) b.lastChild.remove();
+    b.onclick=()=>play(i,false);
+    list.append(b);
+  });
+  if (!lines.length) list.textContent='輸入文字後，這裡會列出每一句。';
+}
+function reload() {
+  const id=$('voice').value;
+  voices=localVoices();
+  const select=$('voice');
+  select.replaceChildren();
+  for (const v of voices) select.add(new Option(v.name,key(v)));
+  if (voices.some(v=>key(v)===id)) select.value=id;
+  if (!voices.length) select.add(new Option('沒有可用的本機台灣華語',''));
+  select.disabled = !voices.length;
+  $('noVoice').hidden=!!voices.length;
+  if (select.value!==id) stop();
+  $('availability').classList.toggle('warn',!voices.length);
+  $('availability').textContent = !api ? '此瀏覽器不支援語音合成。請改用支援 Web Speech 的瀏覽器。' :
+    !voices.length ? '請先在系統語音設定下載中文（台灣）聲線，再重新開啟此頁。若瀏覽器未列出本機聲線，請換個瀏覽器試試。' :
+    '調整後重新播放，即可聽到變化。';
+  draw();
+}
+function play(start,all) {
+  stop();
+  const token=epoch, settings=options(), id=$('voice').value;
+  if (!settings.voice || !lines[start]) return;
+  $('stop').disabled=false;
+  function speak(i) {
+    if (token!==epoch) return;
+    const voice=localVoices().find(v=>key(v)===id);
+    if (!voice) { reload(); fail('原先選擇的聲線已無法使用，請重新選擇。'); return; }
+    mark(i);
+    $('progress').textContent='播放第 '+(i+1)+' 句';
+    const u=new SpeechSynthesisUtterance(lines[i]);
+    current=u;
+    u.voice=voice;
+    u.lang=voice.lang;
+    u.rate=settings.rate;
+    u.pitch=settings.pitch;
+    u.volume=settings.volume;
+    u.onerror=()=>{if (token===epoch) fail('裝置無法朗讀這一句。請確認聲線已下載，或分成短句再試。');};
+    u.onend=()=>{
+      if (token!==epoch) return;
+      current=null;
+      if (all && i+1<lines.length) {
+        $('progress').textContent='句間停頓';
+        timer=setTimeout(()=>speak(i+1),settings.gapMs);
+      } else stop('播放完畢');
+    };
+    try { synth.speak(u); } catch { fail('裝置無法播放，請檢查語音設定。'); }
+  }
+  speak(start);
+}
+$('play').onclick=()=>play(0,true);
+$('stop').onclick=()=>stop('已停止');
+$('draft').oninput=()=>{stop();draw();};
+$('voice').onchange=()=>stop();
+for (const c of controls) c.oninput=()=>{stop();display();};
+$('reset').onclick=()=>{
+  stop('已還原參數');
+  for (const c of controls) c.value=c.defaultValue;
+  display();
+};
+$('save').onclick=()=>{
+  const json=JSON.stringify({format,...options()},null,2);
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  link.download='tw-voice-settings.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+$('load').onclick=()=>$('json').click();
+$('json').onchange=async()=>{
+  const file=$('json').files[0];
+  if (!file) return;
+  $('json').value='';
+  const notice=$('notice');
+  try {
+    if (file.size>16384) throw Error();
+    const cfg=JSON.parse(await file.text());
+    if (cfg.format!==format || (cfg.voice!==null && (typeof cfg.voice.name!=='string' || typeof cfg.voice.lang!=='string'))) throw Error();
+    const values=[cfg.rate,cfg.pitch,cfg.volume*100,cfg.gapMs];
+    if (typeof cfg.volume!=='number' || !controls.every((c,i)=>{
+      const x=values[i], step=x/c.step;
+      return Number.isFinite(x) && x>=+c.min && x<=+c.max && Math.abs(step-Math.round(step))<1e-6;
+    })) throw Error();
+    stop();
+    controls.forEach((c,i)=>c.value=values[i]);
+    display();
+    const picked=voices.find(v=>cfg.voice && v.name===cfg.voice.name && v.lang===cfg.voice.lang);
+    if (picked) $('voice').value=key(picked);
+    notice.textContent=cfg.voice && !picked ? '已套用參數。這台裝置找不到原聲線，請另選本機聲線。' : '已載入設定。';
+  } catch {
+    notice.textContent='無法載入，請使用本頁匯出的 JSON 設定檔。';
+  }
+  notice.hidden=false;
+};
+if (api) synth.addEventListener('voiceschanged',reload);
+display();
+reload();
+</script>
+</body>
+</html>

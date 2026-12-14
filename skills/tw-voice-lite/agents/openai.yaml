@@ -1,0 +1,6 @@
+interface:
+  display_name: "台灣華語輕配音"
+  short_description: "用本機聲線試聽繁中旁白，微調語速、音高、音量與停頓"
+  default_prompt: "用 $tw-voice-lite 調整這段台灣華語旁白，語速慢一點，保留原檔。"
+policy:
+  allow_implicit_invocation: true
