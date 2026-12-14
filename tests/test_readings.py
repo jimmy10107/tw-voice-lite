@@ -85,6 +85,44 @@ class TaiwanReadingsTests(unittest.TestCase):
                 self.assertEqual(len(term), len(hint.split()))
                 self.assertTrue(all(SYLLABLE.fullmatch(z) for z in hint.split()))
 
+    def test_audio_and_interface_terms(self):
+        self.assertPhrase("儲存音檔", "ㄔㄨˊ ㄘㄨㄣˊ ㄧㄣ ㄉㄤˇ")
+        self.assertPhrase("語音辨識", "ㄩˇ ㄧㄣ ㄅㄧㄢˋ ㄕˋ")
+        self.assertPhrase("校稿校準", "ㄐㄧㄠˋ ㄍㄠˇ ㄐㄧㄠˋ ㄓㄨㄣˇ")
+        self.assertPhrase("應用程式", "ㄧㄥˋ ㄩㄥˋ ㄔㄥˊ ㄕˋ")
+        self.assertPhrase("樂曲曲調", "ㄩㄝˋ ㄑㄩˇ ㄑㄩˇ ㄉㄧㄠˋ")
+        self.assertPhrase("照片畫質", "ㄓㄠˋ ㄆㄧㄢˋ ㄏㄨㄚˋ ㄓˊ")
+        for word in ("語音檔", "音樂檔", "文字檔", "影片檔", "存檔", "轉檔"):
+            self.assertEqual(annotate(word)["readings"][-1], "ㄉㄤˇ")
+
+    def test_transport_terms(self):
+        self.assertPhrase("潭子大雅", "ㄊㄢˊ ㄗˇ ㄉㄚˋ ㄧㄚˇ")
+        self.assertPhrase("西門町艋舺", "ㄒㄧ ㄇㄣˊ ㄉㄧㄥ ㄇㄥˇ ㄐㄧㄚˇ")
+        self.assertPhrase("復興木柵", "ㄈㄨˋ ㄒㄧㄥ ㄇㄨˋ ㄓㄚˋ")
+        self.assertEqual(annotate("下一站")["readings"][1], "ㄧˊ")
+        self.assertEqual(annotate("第一站")["readings"][1], "ㄧ")
+
+    def test_respect_phrase_boundaries(self):
+        for script in ("把聲音調大", "把錄音調慢", "把配音調快", "將語音調低"):
+            self.assertEqual(annotate(script)["readings"][-2], "ㄊㄧㄠˊ")
+        self.assertPhrase("音調語調", "ㄧㄣ ㄉㄧㄠˋ ㄩˇ ㄉㄧㄠˋ")
+        self.assertEqual(annotate("變更播放設定")["readings"][1], "ㄍㄥ")
+        self.assertIsNone(annotate("聲音變更大了")["readings"][3])
+        self.assertIsNone(annotate("注重設計")["readings"][1])
+        self.assertEqual(annotate("重設密碼")["readings"][0], "ㄔㄨㄥˊ")
+        self.assertEqual(annotate("回應用戶")["readings"][1], "ㄧㄥˋ")
+        self.assertIsNone(annotate("應用何種方式")["readings"][0])
+
+    def test_countdown_does_not_override_a_reciprocal_or_explicit_reading(self):
+        for script in ("倒數計時", "倒數十秒", "倒數 15 秒"):
+            self.assertEqual(annotate(script)["readings"][:2], ["ㄉㄠˋ", "ㄕㄨˇ"])
+        self.assertEqual(annotate("分數的倒數")["readings"][-2:], [None, None])
+        self.assertTrue(annotate("分數的倒數")["warnings"])
+        project = {"倒數": "ㄉㄠˇ ㄕㄨˋ"}
+        custom = annotate("[倒]{ㄉㄠˋ}數十秒", project)
+        self.assertEqual(custom["readings"][:2], ["ㄉㄠˋ", "ㄕㄨˋ"])
+        self.assertEqual([r["source"] for r in custom["review"]], ["manual", "override"])
+
 
 if __name__ == "__main__":
     unittest.main()

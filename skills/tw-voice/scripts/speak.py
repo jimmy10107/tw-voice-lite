@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Render an aligned Bopomofo plan on CPU with MediaTek Research Breeze2-VITS.
-Use --download to fetch the three pinned upstream assets. No text is uploaded.
-Check rights separately for redistribution and commercial deployment.
-"""
+"""Plan Taiwan Mandarin and render with local VITS or BreezeBlue voice design."""
 import argparse
 import hashlib
 import json
 import re
 import shutil
+import subprocess
 import tempfile
 import urllib.request
 import wave
-import subprocess
+from pathlib import Path
+
+import breeze_tts2
 from calibrate import timing
 from prosody import STYLES, connected, prepare, profile, read_json, subtitles, target_pause
-from pathlib import Path
 
 REV = '4592eb1dc4222707c7a6482d3df4bc263c441041'
 BASE = 'https://huggingface.co/MediaTek-Research/Breeze2-VITS-onnx/resolve/' + REV + '/'
@@ -262,8 +261,8 @@ def main():
     output.add_argument("--out", type=Path, help="新 WAV 路徑，未指定輸出時只列 JSON")
     output.add_argument("--take", type=Path, help="新資料夾，含 voice.wav、voice.srt、plan.json")
     parser.add_argument("--asr-model", type=Path, help="搭配 --take，用本機 ggml-base.bin 回查")
-    parser.add_argument("--model-dir", type=Path, default=Path("breeze2-assets"))
-    parser.add_argument("--download", action="store_true", help="下載缺少的 Breeze2 檔案，首次約 124 MB")
+    parser.add_argument("--model-dir", type=Path, help="聯發科 Breeze2-VITS 目錄，預設 breeze2-assets")
+    parser.add_argument("--download", action="store_true", help="只下載缺少的 Breeze2-VITS 檔案，首次約 124 MB")
     parser.add_argument("--overrides", type=Path, help="專案讀音 JSON，每詞對應一組空格分隔注音")
     parser.add_argument("--style", choices=STYLES, default="natural")
     parser.add_argument("--rhythm", type=Path, help="calibrate.py 的節奏 JSON")
@@ -271,7 +270,15 @@ def main():
     parser.add_argument("--gap-ms", type=int, help="改為固定額外停頓 0–3000 毫秒")
     parser.add_argument("--no-numbers", action="store_true", help="保留數字原貌，不做口語化")
     parser.add_argument("--no-sandhi", action="store_true", help="停用本機合成的雙三聲修正")
+    breeze_tts2.add_options(parser)
     args = parser.parse_args()
+    if args.list_voices:
+        print(json.dumps(breeze_tts2.catalog(args.voice_library), ensure_ascii=False, indent=2))
+        return
+    breeze_tts2.validate(args)
+    design = args.engine == "breeze-tts-2"
+    if not args.model_dir:
+        args.model_dir = Path("breeze2-assets")
     if args.asr_model and not args.take:
         parser.error("--asr-model 需要 --take")
     if args.speed is not None and not 0.7 <= args.speed <= 1.35:
@@ -292,21 +299,26 @@ def main():
     config = profile(args.style, args.rhythm, args.speed, args.gap_ms)
     overrides = read_json(args.overrides) if args.overrides else None
     parts, report = prepare(script, config, overrides, not args.no_numbers)
+    if design:
+        breeze_tts2.design(args, report)
     if args.asr_model:
         import check_asr
         check_asr.ensure_model(args.asr_model, False)
-    if args.out or args.take or args.download:
+    if not design and (args.out or args.take or args.download):
         assets(args.model_dir, args.download)
     if args.out or args.take:
-        cues = local_sequences(parts, args.model_dir, not args.no_sandhi)
-        if args.take:
-            args.take.mkdir(mode=0o700, parents=True)
         path = args.take / "voice.wav" if args.take else args.out
-        report.update(render(cues, config, args.model_dir, path, report["warnings"]))
+        if design:
+            report.update(breeze_tts2.render(args, report, parts, path))
+        else:
+            cues = local_sequences(parts, args.model_dir, not args.no_sandhi)
+            if args.take:
+                args.take.mkdir(mode=0o700, parents=True)
+            report.update(render(cues, config, args.model_dir, path, report["warnings"]))
         if args.take:
             write_json(args.take / "plan.json", report)
             with (args.take / "voice.srt").open("x", encoding="utf-8") as f:
-                f.write(subtitles(cues))
+                f.write(subtitles(report["cues"]))
             if args.asr_model:
                 write_json(args.take / "check.json", asr(path, args.asr_model, report))
     print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -315,5 +327,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, ImportError, wave.Error, RuntimeError, subprocess.CalledProcessError) as error:
+    except (OSError, EOFError, ValueError, ImportError, wave.Error, RuntimeError, subprocess.CalledProcessError) as error:
         raise SystemExit(str(error)) from None

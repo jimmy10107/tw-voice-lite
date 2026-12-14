@@ -9,6 +9,12 @@ __pycache__/
 *.zip
 *.onnx
 *.bin
+*.gguf
+*.safetensors
+*.pt
+voices.json
+breeze-tts-2/
+models/
 breeze2-assets/
 dist/
 private/
